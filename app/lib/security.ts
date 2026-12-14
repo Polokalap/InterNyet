@@ -1,9 +1,9 @@
+import rules from "@/public/rules.json";
 import { headers } from "next/headers";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { createHash } from "crypto";
 import { fingerprints, getFingerprintByIp } from "@/app/lib/store";
 import { getDatabase } from "@/app/lib/database";
-import rules from "@/public/rules.json";
 import { RateLimiterMemory } from "rate-limiter-flexible";
 
 export class Fingerprint {

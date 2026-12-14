@@ -29,7 +29,18 @@ export default async function SmallPost({ id }: Props) {
     }
 
     const release = new Date(post.release * 1000);
-    const content = await readFile(path.join(post.path, "post.md"), "utf-8");
+
+    let content = "";
+
+    try {
+
+        content = await readFile(path.join(post.path, "post.md"), "utf-8");
+
+    } catch {
+
+        content = "";
+
+    }
 
     return (
 

@@ -381,8 +381,7 @@ export async function getUser(id: number): Promise<User | null> {
                        FROM cooldowns c
                        WHERE c.account = a.id AND c.expiration > unixepoch()
                    ) AS cooldowns
-            FROM sessions s
-                     JOIN accounts a ON a.id = s.account
+            FROM accounts a
                      LEFT JOIN settings st ON st.account = a.id
             WHERE a.id = ?
         `)
